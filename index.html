@@ -172,7 +172,6 @@
       display: block;
     }
 
-    /* Controles grandes y siempre fáciles de apretar (arriba a la derecha) */
     .banner-controls {
       position: absolute;
       top: 16px;
@@ -221,7 +220,6 @@
       background: #f1f0ec;
     }
 
-    /* Barra de modo "Mover portada" */
     .reposition-overlay {
       position: absolute;
       inset: 0;
@@ -260,7 +258,7 @@
 
     /* ================= CONTENEDOR PRINCIPAL ================= */
     .page-container {
-      max-width: 1120px;
+      max-width: 1140px;
       margin: 0 auto;
       padding: 0 28px 80px;
     }
@@ -317,7 +315,7 @@
     /* ================= GRID DE 2 COLUMNAS ================= */
     .dashboard-grid {
       display: grid;
-      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
+      grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.95fr);
       gap: 28px;
       align-items: start;
     }
@@ -361,7 +359,8 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      flex-wrap: wrap;
+      gap: 10px;
       margin-bottom: 14px;
       padding-bottom: 10px;
       border-bottom: 1px solid var(--border);
@@ -378,6 +377,7 @@
     .section-actions {
       display: flex;
       align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
     }
 
@@ -422,7 +422,6 @@
       opacity: 1;
     }
 
-    /* Paleta de pastillas */
     .pill-rose   { background: #fce4ec; color: #7a1f3d; }
     .pill-lilac  { background: #ede7f6; color: #45277a; }
     .pill-sky    { background: #e1f2fe; color: #164e70; }
@@ -441,8 +440,159 @@
     [data-theme="dark"] .pill-stone  { background: #32312e; color: #dbd9d4; }
     [data-theme="dark"] .pill-sage   { background: #293b25; color: #cbe0c3; }
 
-    /* ================= FOTO DEL CALENDARIO (ALTA NITIDEZ) ================= */
+    /* ================= FOTO DEL CALENDARIO (FORMATO VERTICAL COMPLETO) ================= */
+    .cal-size-toolbar {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+
+    .cal-size-toolbar.visible {
+      display: flex;
+    }
+
+    .size-toggle-group {
+      display: inline-flex;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 3px;
+    }
+
+    .size-toggle-btn {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      padding: 5px 11px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .size-toggle-btn:hover {
+      color: var(--text);
+    }
+
+    .size-toggle-btn.active {
+      background: var(--bg-card);
+      color: var(--text);
+      font-weight: 600;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.08);
+    }
+
     .calendar-photo-box {
       width: 100%;
-      border-radius: 10px;
-      border: 1px dashed
+      border-radius: 12px;
+      border: 1px dashed var(--border);
+      background: var(--bg-subtle);
+      min-height: 440px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      padding: 12px;
+      position: relative;
+    }
+
+    .calendar-photo-box.has-image {
+      border-style: solid;
+      min-height: auto;
+      padding: 12px;
+    }
+
+    .calendar-photo-img {
+      display: none;
+      width: auto;
+      max-width: 100%;
+      height: auto;
+      object-fit: contain;
+      border-radius: 8px;
+      cursor: zoom-in;
+      image-rendering: auto;
+      box-shadow: 0 3px 14px rgba(0, 0, 0, 0.08);
+    }
+
+    .calendar-photo-img.visible {
+      display: block;
+    }
+
+    /* Modos de tamaño: todos muestran el 100% de la foto sin recortar */
+    .calendar-photo-box[data-size="compact"] .calendar-photo-img {
+      max-height: 520px;
+    }
+
+    .calendar-photo-box[data-size="fit"] .calendar-photo-img {
+      max-height: 78vh;
+    }
+
+    .calendar-photo-box[data-size="full"] .calendar-photo-img {
+      width: 100%;
+      max-height: none;
+    }
+
+    .calendar-empty {
+      text-align: center;
+      padding: 40px 24px;
+      color: var(--text-muted);
+      max-width: 340px;
+    }
+
+    .calendar-empty p {
+      margin-bottom: 16px;
+      font-size: 0.98rem;
+    }
+
+    .calendar-hint {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* ================= MARCADOR DE EXÁMENES (DERECHA) ================= */
+    .scoreboard-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 20px;
+      text-align: center;
+    }
+
+    .scoreboard-kicker {
+      font-size: 0.95rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
+    }
+
+    .flip-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      margin: 8px 0 14px;
+      flex-wrap: wrap;
+    }
+
+    .flip-digit {
+      position: relative;
+      min-width: 78px;
+      height: 104px;
+      padding: 0 14px;
+      background: linear-gradient(180deg, var(--flip-top) 0%, var(--flip-top) 49.5%, var(--flip-bg) 50.5%, var(--flip-bg) 100%);
+      color: var(--flip-text);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 4.1rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08
