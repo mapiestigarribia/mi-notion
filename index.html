@@ -1,66 +1,49 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="light"><head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Mi Espacio de E</title>
-  <!-- Fuente Serif estilo Notion (Newsreader + Lora) con fallback a Georgia -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
-  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..800;1,6..72,400..700&amp;display=swap" rel="stylesheet">
-
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mi Espacio · Notion Personal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&family=Newsreader:ital,opsz,wght@0,6..72,300..700;1,6..72,300..700&display=swap" rel="stylesheet" />
   <style>
-    /* =========================================================
-       VARIABLES DE DISEÑO (MODO CLARO Y MODO OSCURO ESTILO NOTION)
-       ========================================================= */
     :root {
-      --bg-page: #ffffff;
-      --bg-secondary: #f7f7f5;
+      --font-serif: 'Newsreader', 'Lora', Georgia, 'Times New Roman', serif;
+      --bg: #ffffff;
+      --bg-subtle: #f7f7f5;
       --bg-card: #ffffff;
-      --bg-hover: #efefef;
-      --text-primary: #37352f;
-      --text-secondary: #6b6a65;
-      --text-muted: #9b9a97;
-      --border-color: #e9e9e7;
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.05);
-      --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
-      --accent: #2383e2;
-      --danger: #e03e3e;
-
-      /* Marcador estilo Flip-Clock */
-      --flip-bg-top: #23252a;
-      --flip-bg-bottom: #191b1f;
-      --flip-text: #f8f9fa;
-      --flip-divider: rgba(0, 0, 0, 0.55);
-      --flip-shadow: 0 10px 20px rgba(0, 0, 0, 0.22), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-
-      --radius-sm: 8px;
-      --radius-md: 12px;
-      --radius-lg: 16px;
-      --transition: 0.2s ease;
+      --bg-hover: #efefec;
+      --text: #37352f;
+      --text-muted: #787774;
+      --border: #e9e9e7;
+      --shadow: 0 2px 10px rgba(15, 15, 15, 0.05);
+      --flip-bg: #232220;
+      --flip-top: #2b2a27;
+      --flip-text: #faf9f6;
+      --flip-crease: rgba(0, 0, 0, 0.55);
+      --accent: #37352f;
+      --accent-text: #ffffff;
+      --danger: #c44536;
     }
 
     [data-theme="dark"] {
-      --bg-page: #191919;
-      --bg-secondary: #202020;
-      --bg-card: #252525;
-      --bg-hover: #2f2f2f;
-      --text-primary: #ebebeb;
-      --text-secondary: #a8a8a8;
-      --text-muted: #787774;
-      --border-color: #333333;
-      --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.3);
-      --shadow-md: 0 10px 28px rgba(0, 0, 0, 0.45);
-
-      --flip-bg-top: #141518;
-      --flip-bg-bottom: #0d0e11;
-      --flip-text: #ffffff;
-      --flip-divider: rgba(0, 0, 0, 0.85);
-      --flip-shadow: 0 10px 22px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+      --bg: #191919;
+      --bg-subtle: #202020;
+      --bg-card: #222222;
+      --bg-hover: #2c2c2c;
+      --text: #e8e6e3;
+      --text-muted: #9b9a97;
+      --border: #2f2f2f;
+      --shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+      --flip-bg: #111110;
+      --flip-top: #1a1a18;
+      --flip-text: #f4f2ee;
+      --flip-crease: rgba(0, 0, 0, 0.75);
+      --accent: #e8e6e3;
+      --accent-text: #191919;
     }
 
-    /* =========================================================
-       RESET Y BASE
-       ========================================================= */
     * {
       box-sizing: border-box;
       margin: 0;
@@ -68,238 +51,252 @@
     }
 
     body {
-      font-family: 'Newsreader', 'Lora', Georgia, 'Times New Roman', serif;
-      background-color: var(--bg-page);
-      color: var(--text-primary);
+      font-family: var(--font-serif);
+      background-color: var(--bg);
+      color: var(--text);
       line-height: 1.55;
       min-height: 100vh;
-      transition: background-color var(--transition), color var(--transition);
+      transition: background-color 0.2s ease, color 0.2s ease;
       -webkit-font-smoothing: antialiased;
     }
 
-    button,
-    input,
-    textarea,
-    select {
-      font-family: 'Newsreader', 'Lora', Georgia, 'Times New Roman', serif;
+    button, input, select {
+      font-family: var(--font-serif);
     }
 
-    button {
-      cursor: pointer;
-      border: none;
-      background: none;
-      color: inherit;
-    }
-
-    input {
-      font-family: inherit;
-    }
-
-    /* =========================================================
-       BARRA SUPERIOR SUTIL
-       ========================================================= */
+    /* ================= BARRA SUPERIOR ================= */
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      height: 48px;
-      padding: 0 20px;
+      z-index: 30;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      background-color: var(--bg-page);
-      border-bottom: 1px solid var(--border-color);
-      transition: background-color var(--transition), border-color var(--transition);
+      padding: 10px 24px;
+      background: color-mix(in srgb, var(--bg) 88%, transparent);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
     }
 
     .topbar-left {
       display: flex;
       align-items: center;
       gap: 8px;
-      font-size: 0.9rem;
-      font-weight: 500;
-      color: var(--text-primary);
-      overflow: hidden;
-      text-overflow: ellipsis;
-      white-space: nowrap;
+      font-size: 0.95rem;
+      color: var(--text-muted);
     }
 
-    .topbar-btn {
+    .topbar-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 5px 12px;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 6px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 0.85rem;
-      font-weight: 500;
-      color: var(--text-secondary);
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-secondary);
-      transition: background-color var(--transition), color var(--transition);
     }
 
-    .topbar-btn:hover {
-      background-color: var(--bg-hover);
-      color: var(--text-primary);
+    .btn-ghost:hover {
+      background: var(--bg-hover);
     }
 
-    /* =========================================================
-       BANNER SUPERIOR EDITABLE
-       ========================================================= */
-    .banner {
+    .btn-primary {
+      background: var(--accent);
+      color: var(--accent-text);
+      border: none;
+      padding: 7px 14px;
+      border-radius: 6px;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: opacity 0.15s ease;
+    }
+
+    .btn-primary:hover {
+      opacity: 0.88;
+    }
+
+    /* ================= BANNER EDITABLE ================= */
+    .banner-wrapper {
       position: relative;
       width: 100%;
-      height: 220px;
-      background: linear-gradient(135deg, #c2e9fb 0%, #a1c4fd 50%, #d4fc79 100%);
-      background-size: cover;
-      background-position: center;
+      height: 270px;
+      background: linear-gradient(120deg, #e8e2d5 0%, #d5dce0 50%, #e4d8d8 100%);
       overflow: hidden;
-      transition: height var(--transition);
+      border-bottom: 1px solid var(--border);
     }
 
-    [data-theme="dark"] .banner.default-bg {
-      background: linear-gradient(135deg, #1e293b 0%, #312e81 55%, #1e1b4b 100%);
+    [data-theme="dark"] .banner-wrapper {
+      background: linear-gradient(120deg, #272522 0%, #1f2428 50%, #2a2325 100%);
     }
 
-    .banner-actions {
+    .banner-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 50%;
+      display: none;
+      image-rendering: auto;
+    }
+
+    .banner-img.visible {
+      display: block;
+    }
+
+    .banner-controls {
       position: absolute;
       right: 20px;
       bottom: 16px;
       display: flex;
+      flex-wrap: wrap;
       gap: 8px;
-      opacity: 0;
-      transform: translateY(4px);
-      transition: opacity var(--transition), transform var(--transition);
+      opacity: 0.92;
+      transition: opacity 0.2s ease;
     }
 
-    .banner:hover .banner-actions,
-    .banner:focus-within .banner-actions {
+    .banner-wrapper:hover .banner-controls {
       opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* En dispositivos táctiles mostrar siempre los controles suavemente */
-    @media (hover: none) {
-      .banner-actions {
-        opacity: 0.92;
-        transform: translateY(0);
-      }
     }
 
     .banner-btn {
-      padding: 7px 12px;
-      border-radius: var(--radius-sm);
-      font-size: 0.82rem;
-      font-weight: 500;
-      background: rgba(255, 255, 255, 0.88);
-      color: #222;
+      background: rgba(25, 25, 25, 0.72);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.18);
       backdrop-filter: blur(6px);
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
-      transition: background-color var(--transition), transform 0.15s ease;
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 0.86rem;
+      cursor: pointer;
+      transition: background 0.15s ease;
     }
 
     .banner-btn:hover {
-      background: #ffffff;
-      transform: translateY(-1px);
+      background: rgba(25, 25, 25, 0.9);
     }
 
-    [data-theme="dark"] .banner-btn {
-      background: rgba(30, 30, 30, 0.85);
-      color: #f3f3f3;
+    .reposition-bar {
+      position: absolute;
+      left: 50%;
+      bottom: 16px;
+      transform: translateX(-50%);
+      background: rgba(25, 25, 25, 0.82);
+      color: #ffffff;
+      padding: 6px 14px;
+      border-radius: 999px;
+      display: none;
+      align-items: center;
+      gap: 10px;
+      font-size: 0.85rem;
+      backdrop-filter: blur(6px);
     }
 
-    [data-theme="dark"] .banner-btn:hover {
-      background: rgba(45, 45, 45, 0.95);
+    .reposition-bar.active {
+      display: flex;
     }
 
-    /* =========================================================
-       CONTENEDOR PRINCIPAL Y CABECERA ESTILO NOTION
-       ========================================================= */
-    .container {
+    .reposition-bar input[type="range"] {
+      width: 120px;
+      accent-color: #ffffff;
+      cursor: pointer;
+    }
+
+    /* ================= CONTENEDOR PRINCIPAL ================= */
+    .page-container {
       max-width: 1120px;
       margin: 0 auto;
-      padding: 0 24px 64px;
+      padding: 0 28px 80px;
     }
 
     .page-header {
-      margin-top: -42px;
-      margin-bottom: 32px;
+      margin-top: -36px;
+      margin-bottom: 30px;
       position: relative;
-      z-index: 10;
+      z-index: 5;
     }
 
     .page-icon-btn {
-      width: 78px;
-      height: 78px;
-      font-size: 3.1rem;
+      width: 72px;
+      height: 72px;
+      border-radius: 14px;
+      border: 2px solid var(--bg);
+      background: var(--bg-card);
+      box-shadow: var(--shadow);
+      font-size: 2.3rem;
       display: flex;
       align-items: center;
       justify-content: center;
-      border-radius: var(--radius-md);
-      background-color: var(--bg-page);
-      box-shadow: var(--shadow-sm);
-      border: 1px solid var(--border-color);
-      margin-bottom: 14px;
-      transition: transform 0.15s ease, background-color var(--transition);
+      cursor: pointer;
+      margin-bottom: 12px;
+      transition: transform 0.15s ease;
     }
 
     .page-icon-btn:hover {
       transform: scale(1.04);
-      background-color: var(--bg-hover);
     }
 
     .page-title {
-      font-size: clamp(1.85rem, 3.5vw, 2.5rem);
-      font-weight: 800;
-      letter-spacing: -0.025em;
-      color: var(--text-primary);
+      font-size: clamp(2rem, 4vw, 2.75rem);
+      font-weight: 600;
+      letter-spacing: -0.02em;
       outline: none;
-      padding: 4px 6px;
-      margin-left: -6px;
-      border-radius: var(--radius-sm);
-      transition: background-color var(--transition);
+      border-radius: 6px;
+      padding: 2px 4px;
+      margin-left: -4px;
+      line-height: 1.2;
     }
 
-    .page-title:hover,
     .page-title:focus {
-      background-color: var(--bg-secondary);
+      background: var(--bg-subtle);
     }
 
-    .page-subtitle {
-      font-size: 0.98rem;
+    .page-date {
       font-style: italic;
-      color: var(--text-secondary);
+      color: var(--text-muted);
+      font-size: 1.05rem;
       margin-top: 4px;
-      text-transform: capitalize;
     }
 
-    /* =========================================================
-       GRID DE 2 COLUMNAS (IZQUIERDA 62% / DERECHA 38%)
-       ========================================================= */
-    .main-grid {
+    /* ================= GRID DE 2 COLUMNAS ================= */
+    .dashboard-grid {
       display: grid;
-      grid-template-columns: minmax(0, 62%) minmax(0, 38%);
+      grid-template-columns: minmax(0, 1.35fr) minmax(300px, 1fr);
       gap: 28px;
       align-items: start;
     }
 
-    .col-left,
-    .col-right {
+    @media (max-width: 860px) {
+      .dashboard-grid {
+        grid-template-columns: 1fr;
+      }
+      .banner-wrapper {
+        height: 200px;
+      }
+      .page-container {
+        padding: 0 18px 60px;
+      }
+    }
+
+    .column-stack {
       display: flex;
       flex-direction: column;
       gap: 24px;
     }
 
-    /* =========================================================
-       TARJETAS Y SECCIONES ESTILO NOTION
-       ========================================================= */
-    .notion-card {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
       padding: 20px;
-      box-shadow: var(--shadow-sm);
-      transition: background-color var(--transition), border-color var(--transition);
+      box-shadow: var(--shadow);
     }
 
     .section-header {
@@ -307,46 +304,26 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
     }
 
     .section-title {
-      font-size: 0.92rem;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--text-secondary);
-      outline: none;
-      padding: 2px 6px;
-      margin-left: -6px;
-      border-radius: 6px;
-    }
-
-    .section-title[contenteditable="true"]:hover,
-    .section-title[contenteditable="true"]:focus {
-      background-color: var(--bg-secondary);
-      color: var(--text-primary);
-    }
-
-    .btn-subtle {
-      font-size: 0.82rem;
+      font-size: 1.15rem;
       font-weight: 600;
-      padding: 6px 12px;
-      border-radius: var(--radius-sm);
-      color: var(--text-secondary);
-      background-color: var(--bg-secondary);
-      border: 1px solid var(--border-color);
-      transition: all var(--transition);
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
-    .btn-subtle:hover {
-      background-color: var(--bg-hover);
-      color: var(--text-primary);
+    .section-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
     }
 
-    /* =========================================================
-       SECCIÓN DE PASTILLAS DE ACCESO RÁPIDO
-       ========================================================= */
+    /* ================= PASTILLAS DE COLORES ================= */
     .pills-container {
       display: flex;
       flex-wrap: wrap;
@@ -357,210 +334,200 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 9px 16px;
+      padding: 8px 14px;
       border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: transform 0.15s ease, filter 0.15s ease, box-shadow 0.15s ease;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+      font-size: 0.98rem;
+      font-weight: 500;
+      cursor: pointer;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      transition: transform 0.12s ease, filter 0.15s ease;
+      user-select: none;
     }
 
     .pill:hover {
-      transform: translateY(-2px);
-      filter: brightness(0.96);
-      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+      transform: translateY(-1px);
+      filter: brightness(0.97);
     }
 
-    .pill-dot {
-      width: 8px;
-      height: 8px;
-      border-radius: 50%;
-      background-color: currentColor;
-      opacity: 0.75;
+    .pill-delete {
+      background: transparent;
+      border: none;
+      color: inherit;
+      opacity: 0.5;
+      cursor: pointer;
+      font-size: 1rem;
+      line-height: 1;
+      padding: 0 2px;
     }
 
-    .pill-add {
-      background-color: var(--bg-secondary);
-      color: var(--text-secondary);
-      border: 1.5px dashed var(--border-color);
-      box-shadow: none;
+    .pill-delete:hover {
+      opacity: 1;
     }
 
-    .pill-add:hover {
-      background-color: var(--bg-hover);
-      color: var(--text-primary);
-      border-color: var(--text-muted);
-    }
+    /* Paleta de pastillas */
+    .pill-rose   { background: #fce4ec; color: #7a1f3d; }
+    .pill-lilac  { background: #ede7f6; color: #45277a; }
+    .pill-sky    { background: #e1f2fe; color: #164e70; }
+    .pill-mint   { background: #e2f5ea; color: #1b5e3c; }
+    .pill-butter { background: #fef5d4; color: #71510e; }
+    .pill-peach  { background: #fdebd8; color: #823c16; }
+    .pill-stone  { background: #ecebe8; color: #3d3b37; }
+    .pill-sage   { background: #e6efe2; color: #33522b; }
 
-    /* =========================================================
-       BLOQUE FOTO DEL CALENDARIO
-       ========================================================= */
+    [data-theme="dark"] .pill-rose   { background: #4a2330; color: #f8c6d6; }
+    [data-theme="dark"] .pill-lilac  { background: #36284d; color: #d8c8f5; }
+    [data-theme="dark"] .pill-sky    { background: #1e3a4c; color: #bae1fc; }
+    [data-theme="dark"] .pill-mint   { background: #1d3e2e; color: #bcead1; }
+    [data-theme="dark"] .pill-butter { background: #493b1a; color: #fae49e; }
+    [data-theme="dark"] .pill-peach  { background: #4d2f1d; color: #fbd2b0; }
+    [data-theme="dark"] .pill-stone  { background: #32312e; color: #dbd9d4; }
+    [data-theme="dark"] .pill-sage   { background: #293b25; color: #cbe0c3; }
+
+    /* ================= FOTO DEL CALENDARIO (ALTA NITIDEZ) ================= */
     .calendar-photo-box {
-      position: relative;
       width: 100%;
-      min-height: 290px;
-      border-radius: var(--radius-md);
-      border: 1.5px dashed var(--border-color);
-      background-color: var(--bg-secondary);
+      border-radius: 10px;
+      border: 1px dashed var(--border);
+      background: var(--bg-subtle);
+      min-height: 240px;
       display: flex;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       overflow: hidden;
-      cursor: pointer;
-      transition: border-color var(--transition), background-color var(--transition);
+      position: relative;
     }
 
-    .calendar-photo-box:hover {
-      border-color: var(--accent);
-    }
-
-    .calendar-photo-box.has-photo {
+    .calendar-photo-box.has-image {
       border-style: solid;
-      min-height: 220px;
-      background-color: transparent;
+      min-height: auto;
+      background: transparent;
     }
 
     .calendar-photo-img {
       width: 100%;
-      max-height: 460px;
-      object-fit: cover;
-      display: block;
-      border-radius: var(--radius-md);
+      height: auto;
+      display: none;
+      object-fit: contain;
+      border-radius: 8px;
+      cursor: zoom-in;
+      image-rendering: auto;
     }
 
-    .calendar-placeholder {
+    .calendar-photo-img.visible {
+      display: block;
+    }
+
+    .calendar-empty {
       text-align: center;
-      padding: 32px 20px;
-      color: var(--text-secondary);
-    }
-
-    .calendar-placeholder-icon {
-      font-size: 2.4rem;
-      margin-bottom: 10px;
-      display: block;
-    }
-
-    .calendar-placeholder p {
-      font-size: 0.92rem;
-      font-weight: 500;
-      margin-bottom: 4px;
-      color: var(--text-primary);
-    }
-
-    .calendar-placeholder span {
-      font-size: 0.8rem;
+      padding: 36px 20px;
       color: var(--text-muted);
     }
 
-    /* =========================================================
-       WIDGET DE CUENTA REGRESIVA (MARCADOR / FLIP-CLOCK)
-       ========================================================= */
-    .countdown-card {
+    .calendar-empty p {
+      margin-bottom: 14px;
+      font-size: 0.98rem;
+    }
+
+    .calendar-hint {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      margin-top: 10px;
+      font-style: italic;
+    }
+
+    /* ================= MARCADOR DE EXÁMENES (DERECHA) ================= */
+    .scoreboard-card {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 24px 20px;
       text-align: center;
-      background: linear-gradient(180deg, var(--bg-card) 0%, var(--bg-secondary) 100%);
     }
 
-    .countdown-label-top {
-      font-size: 0.82rem;
-      font-weight: 800;
-      letter-spacing: 0.16em;
+    .scoreboard-kicker {
+      font-size: 0.95rem;
       text-transform: uppercase;
-      color: var(--text-secondary);
-      margin-bottom: 16px;
+      letter-spacing: 0.12em;
+      color: var(--text-muted);
+      margin-bottom: 14px;
     }
 
-    .scoreboard {
+    .flip-row {
       display: flex;
       align-items: center;
       justify-content: center;
       gap: 10px;
-      margin-bottom: 16px;
+      margin: 8px 0 14px;
+      flex-wrap: wrap;
     }
 
     .flip-digit {
       position: relative;
-      width: 72px;
-      height: 102px;
-      border-radius: 12px;
-      background: linear-gradient(180deg, var(--flip-bg-top) 0%, var(--flip-bg-top) 49.5%, var(--flip-bg-bottom) 50.5%, var(--flip-bg-bottom) 100%);
+      min-width: 78px;
+      height: 104px;
+      padding: 0 14px;
+      background: linear-gradient(180deg, var(--flip-top) 0%, var(--flip-top) 49.5%, var(--flip-bg) 50.5%, var(--flip-bg) 100%);
       color: var(--flip-text);
-      font-family: 'Newsreader', 'Lora', Georgia, serif;
-      font-variant-numeric: tabular-nums;
-      font-size: 3.7rem;
-      font-weight: 700;
+      border-radius: 12px;
       display: flex;
       align-items: center;
       justify-content: center;
-      box-shadow: var(--flip-shadow);
-      user-select: none;
+      font-size: 4.1rem;
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      line-height: 1;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.08);
       letter-spacing: -0.02em;
     }
 
-    /* Línea divisoria central estilo tablero mecánico */
     .flip-digit::after {
-      content: '';
+      content: "";
       position: absolute;
       left: 0;
       right: 0;
       top: 50%;
       height: 2px;
-      background-color: var(--flip-divider);
-      transform: translateY(-50%);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, 0.08);
-    }
-
-    /* Pequeñas bisagras laterales del marcador */
-    .flip-digit::before {
-      content: '';
-      position: absolute;
-      left: 4px;
-      right: 4px;
-      top: 50%;
-      height: 6px;
-      transform: translateY(-50%);
-      border-left: 2px solid rgba(255, 255, 255, 0.14);
-      border-right: 2px solid rgba(255, 255, 255, 0.14);
+      background: var(--flip-crease);
       pointer-events: none;
     }
 
-    .countdown-label-bottom {
-      font-size: 0.85rem;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--text-secondary);
-      margin-bottom: 14px;
+    .flip-digit::before {
+      content: "";
+      position: absolute;
+      left: 4px;
+      right: 4px;
+      top: calc(50% - 4px);
+      height: 8px;
+      border-left: 3px solid rgba(255, 255, 255, 0.14);
+      border-right: 3px solid rgba(255, 255, 255, 0.14);
+      pointer-events: none;
     }
 
-    .exam-highlight-box {
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-md);
-      padding: 12px 14px;
-      margin-bottom: 16px;
+    .scoreboard-unit {
+      font-size: 1.05rem;
+      color: var(--text-muted);
+      margin-bottom: 6px;
     }
 
-    .exam-name {
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: var(--text-primary);
-      margin-bottom: 2px;
+    .scoreboard-exam-name {
+      font-size: 1.45rem;
+      font-weight: 600;
+      margin-bottom: 4px;
     }
 
-    .exam-date-formatted {
-      font-size: 0.84rem;
-      color: var(--text-secondary);
-      text-transform: capitalize;
+    .scoreboard-exam-date {
+      font-size: 0.95rem;
+      font-style: italic;
+      color: var(--text-muted);
     }
 
-    /* Mini lista de próximos exámenes */
-    .exams-list {
+    /* Lista de próximos exámenes */
+    .exam-list {
       display: flex;
       flex-direction: column;
       gap: 8px;
-      margin-top: 14px;
-      text-align: left;
+      margin-top: 18px;
     }
 
     .exam-item {
@@ -569,65 +536,93 @@
       justify-content: space-between;
       gap: 10px;
       padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
       cursor: pointer;
-      transition: all var(--transition);
+      transition: background 0.15s ease, border-color 0.15s ease;
     }
 
     .exam-item:hover {
-      background-color: var(--bg-hover);
+      background: var(--bg-hover);
     }
 
-    .exam-item.active {
-      border-color: var(--accent);
-      box-shadow: 0 0 0 1px var(--accent);
+    .exam-item.selected {
+      border-color: var(--text);
+      background: var(--bg-subtle);
     }
 
     .exam-item-info {
-      display: flex;
-      flex-direction: column;
+      text-align: left;
       min-width: 0;
     }
 
     .exam-item-title {
-      font-size: 0.88rem;
       font-weight: 600;
-      color: var(--text-primary);
+      font-size: 0.98rem;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
 
     .exam-item-date {
-      font-size: 0.76rem;
+      font-size: 0.85rem;
       color: var(--text-muted);
     }
 
-    .exam-item-badge {
-      font-size: 0.76rem;
-      font-weight: 700;
-      padding: 4px 8px;
-      border-radius: 999px;
-      background-color: var(--bg-secondary);
-      color: var(--text-primary);
-      white-space: nowrap;
+    .exam-item-right {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
     }
 
-    /* =========================================================
-       MODALES (PASTILLAS, EXÁMENES, EMOJI)
-       ========================================================= */
+    .exam-badge {
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--bg-hover);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .icon-delete {
+      background: transparent;
+      border: none;
+      color: var(--text-muted);
+      cursor: pointer;
+      font-size: 1.05rem;
+      padding: 2px 5px;
+      border-radius: 4px;
+    }
+
+    .icon-delete:hover {
+      color: var(--danger);
+      background: var(--bg-hover);
+    }
+
+    .calendar-sync-note {
+      margin-top: 14px;
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: var(--bg-subtle);
+      border: 1px dashed var(--border);
+      font-size: 0.86rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* ================= MODALES Y LIGHTBOX ================= */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      background: rgba(0, 0, 0, 0.45);
+      background: rgba(0, 0, 0, 0.55);
       backdrop-filter: blur(3px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 16px;
       z-index: 100;
+      padding: 20px;
     }
 
     .modal-backdrop.open {
@@ -635,1014 +630,821 @@
     }
 
     .modal {
+      background: var(--bg-card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 14px;
       width: 100%;
       max-width: 420px;
-      background-color: var(--bg-card);
-      border: 1px solid var(--border-color);
-      border-radius: var(--radius-lg);
       padding: 22px;
-      box-shadow: var(--shadow-md);
-      animation: modalIn 0.18s ease;
+      box-shadow: 0 18px 40px rgba(0, 0, 0, 0.25);
     }
 
-    @keyframes modalIn {
-      from { opacity: 0; transform: scale(0.96) translateY(6px); }
-      to { opacity: 1; transform: scale(1) translateY(0); }
-    }
-
-    .modal-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      margin-bottom: 16px;
-    }
-
-    .modal-title {
-      font-size: 1.05rem;
-      font-weight: 700;
-    }
-
-    .modal-close {
+    .modal h3 {
       font-size: 1.25rem;
-      color: var(--text-muted);
-      padding: 4px 8px;
-      border-radius: 6px;
-    }
-
-    .modal-close:hover {
-      background-color: var(--bg-hover);
-      color: var(--text-primary);
+      margin-bottom: 16px;
     }
 
     .form-group {
       margin-bottom: 14px;
     }
 
-    .form-label {
+    .form-group label {
       display: block;
-      font-size: 0.82rem;
-      font-weight: 600;
-      color: var(--text-secondary);
-      margin-bottom: 6px;
+      font-size: 0.92rem;
+      color: var(--text-muted);
+      margin-bottom: 5px;
     }
 
-    .form-input {
+    .form-group input[type="text"],
+    .form-group input[type="date"] {
       width: 100%;
-      padding: 10px 12px;
-      border-radius: var(--radius-sm);
-      border: 1px solid var(--border-color);
-      background-color: var(--bg-secondary);
-      color: var(--text-primary);
-      font-size: 0.92rem;
+      padding: 9px 11px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      font-size: 0.98rem;
       outline: none;
     }
 
-    .form-input:focus {
-      border-color: var(--accent);
+    .form-group input:focus {
+      border-color: var(--text);
     }
 
-    .color-palette {
+    .color-swatches {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
+      margin-top: 6px;
     }
 
-    .color-swatch {
+    .swatch {
       width: 30px;
       height: 30px;
-      border-radius: 50%;
-      border: 2px solid transparent;
-      transition: transform 0.15s ease;
-    }
-
-    .color-swatch:hover {
-      transform: scale(1.1);
-    }
-
-    .color-swatch.selected {
-      border-color: var(--text-primary);
-      transform: scale(1.12);
-    }
-
-    .emoji-grid {
-      display: grid;
-      grid-template-columns: repeat(6, 1fr);
-      gap: 8px;
-    }
-
-    .emoji-option {
-      font-size: 1.5rem;
-      padding: 8px;
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-secondary);
-      transition: transform 0.15s ease, background-color var(--transition);
-    }
-
-    .emoji-option:hover {
-      background-color: var(--bg-hover);
-      transform: scale(1.1);
-    }
-
-    .modal-footer {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-top: 20px;
-    }
-
-    .btn-primary {
-      padding: 9px 16px;
-      border-radius: var(--radius-sm);
-      background-color: var(--accent);
-      color: #ffffff;
-      font-size: 0.88rem;
-      font-weight: 600;
-      transition: filter var(--transition);
-    }
-
-    .btn-primary:hover {
-      filter: brightness(1.08);
-    }
-
-    .btn-danger {
-      padding: 9px 14px;
-      border-radius: var(--radius-sm);
-      color: var(--danger);
-      background-color: rgba(224, 62, 62, 0.1);
-      font-size: 0.85rem;
-      font-weight: 600;
-    }
-
-    .btn-danger:hover {
-      background-color: rgba(224, 62, 62, 0.18);
-    }
-
-    .manage-exam-row {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      padding: 8px 10px;
-      border-radius: var(--radius-sm);
-      background-color: var(--bg-secondary);
-      margin-bottom: 8px;
-      font-size: 0.85rem;
-    }
-
-    /* Toast discreto */
-    .toast {
-      position: fixed;
-      bottom: 20px;
-      left: 50%;
-      transform: translateX(-50%) translateY(20px);
-      background-color: var(--text-primary);
-      color: var(--bg-page);
-      padding: 10px 18px;
       border-radius: 999px;
-      font-size: 0.85rem;
-      font-weight: 500;
-      opacity: 0;
-      pointer-events: none;
-      transition: opacity 0.25s ease, transform 0.25s ease;
-      z-index: 200;
-      box-shadow: var(--shadow-md);
+      border: 2px solid transparent;
+      cursor: pointer;
     }
 
-    .toast.show {
-      opacity: 1;
-      transform: translateX(-50%) translateY(0);
+    .swatch.active {
+      border-color: var(--text);
+      transform: scale(1.1);
     }
 
-    /* =========================================================
-       RESPONSIVIDAD (MÓVIL Y TABLET)
-       ========================================================= */
-    @media (max-width: 860px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 18px;
+    }
 
-      .banner {
-        height: 170px;
-      }
+    /* Lightbox para ver foto del calendario en tamaño completo */
+    .lightbox-img {
+      max-width: 94vw;
+      max-height: 90vh;
+      border-radius: 10px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+      object-fit: contain;
+      cursor: zoom-out;
+    }
 
-      .container {
-        padding: 0 16px 48px;
-      }
-
-      .flip-digit {
-        width: 62px;
-        height: 88px;
-        font-size: 3rem;
-      }
+    input[type="file"] {
+      display: none;
     }
   </style>
 </head>
 <body>
 
-  <!-- BARRA SUPERIOR SUTIL -->
+  <!-- Barra superior -->
   <header class="topbar">
     <div class="topbar-left">
-      <span id="topbar-icon">🎓</span>
-      <span id="topbar-title">Mi Espacio de E</span>
+      <span id="topbarIcon">📚</span>
+      <span id="topbarTitle">Mi Espacio</span>
     </div>
-    <button id="theme-toggle" class="topbar-btn" type="button" aria-label="Cambiar tema">
-      <span id="theme-icon">🌙</span>
-      <span id="theme-text">Modo oscuro</span>
-    </button>
+    <div class="topbar-right">
+      <button class="btn-ghost" id="themeToggle" type="button">🌙 Modo oscuro</button>
+    </div>
   </header>
 
-  <!-- BANNER SUPERIOR EDITABLE -->
-  <section id="banner" class="banner default-bg" aria-label="Portada de la página">
-    <div class="banner-actions">
-      <button id="btn-change-banner" class="banner-btn" type="button">🖼️ Cambiar portada</button>
-      <button id="btn-reset-banner" class="banner-btn" type="button">↺ Restablecer</button>
+  <!-- Banner editable en alta resolución -->
+  <section class="banner-wrapper" id="bannerWrapper">
+    <img id="bannerImg" class="banner-img" alt="Banner de portada" />
+
+    <div class="reposition-bar" id="repositionBar">
+      <span>Posición</span>
+      <input type="range" id="bannerPosSlider" min="0" max="100" value="50" />
+      <button class="banner-btn" id="repositionDoneBtn" type="button">Listo</button>
     </div>
-    <input id="input-banner-file" type="file" accept="image/*" hidden="">
+
+    <div class="banner-controls">
+      <label class="banner-btn" for="bannerInput">🖼️ Cambiar portada</label>
+      <button class="banner-btn" id="repositionBtn" type="button" style="display:none;">↕️ Encuadrar</button>
+      <button class="banner-btn" id="removeBannerBtn" type="button" style="display:none;">✕ Quitar</button>
+      <input type="file" id="bannerInput" accept="image/*" />
+    </div>
   </section>
 
-  <!-- CONTENEDOR PRINCIPAL -->
-  <main class="container">
-    <!-- CABECERA ESTILO NOTION -->
+  <!-- Contenido principal -->
+  <main class="page-container">
     <div class="page-header">
-      <button id="page-icon-btn" class="page-icon-btn" type="button" title="Cambiar ícono">🎓</button>
-      <h1 id="page-title" class="page-title" contenteditable="true" spellcheck="false">Mi Espacio de E</h1>
-      <p id="page-subtitle" class="page-subtitle"></p>
+      <button class="page-icon-btn" id="pageIconBtn" type="button" title="Cambiar ícono">📚</button>
+      <h1 class="page-title" id="pageTitle" contenteditable="true" spellcheck="false">Mi Espacio de Estudio</h1>
+      <p class="page-date" id="todayDate"></p>
     </div>
 
-    <!-- GRID DE 2 COLUMNAS -->
-    <div class="main-grid">
-      <!-- COLUMNA IZQUIERDA (~62%) -->
-      <div class="col-left">
-        <!-- SECCIÓN DE PASTILLAS -->
-        <section class="notion-card" aria-label="Accesos rápidos">
+    <div class="dashboard-grid">
+      <!-- COLUMNA IZQUIERDA: Pastillas + Foto del Calendario -->
+      <div class="column-stack">
+        <!-- Pastillas de colores -->
+        <section class="card">
           <div class="section-header">
-            <h2 class="section-title">Accesos rápidos</h2>
-            <span style="font-size: 0.76rem; color: var(--text-muted);">Clic para editar</span>
+            <h2 class="section-title">Secciones y Materias</h2>
+            <div class="section-actions">
+              <button class="btn-ghost" id="addPillBtn" type="button">+ Nueva pastilla</button>
+            </div>
           </div>
-          <div id="pills-container" class="pills-container"><button type="button" class="pill" style="background-color: rgb(227, 242, 253); color: rgb(21, 101, 192);"><span class="pill-dot"></span><span>Materias</span></button><button type="button" class="pill" style="background-color: rgb(243, 229, 245); color: rgb(123, 31, 162);"><span class="pill-dot"></span><span>Apuntes</span></button><button type="button" class="pill" style="background-color: rgb(232, 245, 233); color: rgb(46, 125, 50);"><span class="pill-dot"></span><span>Tareas</span></button><button type="button" class="pill" style="background-color: rgb(255, 248, 225); color: rgb(239, 108, 0);"><span class="pill-dot"></span><span>Horarios</span></button><button type="button" class="pill" style="background-color: rgb(252, 228, 236); color: rgb(194, 24, 91);"><span class="pill-dot"></span><span>Proyectos</span></button><button type="button" class="pill" style="background-color: rgb(224, 242, 241); color: rgb(0, 105, 92);"><span class="pill-dot"></span><span>Calendario</span></button><button type="button" class="pill pill-add">+ Nueva pastilla</button></div>
+          <div class="pills-container" id="pillsContainer"></div>
         </section>
 
-        <!-- BLOQUE FOTO DEL CALENDARIO -->
-        <section class="notion-card" aria-label="Foto del calendario">
+        <!-- Espacio para foto del calendario -->
+        <section class="card">
           <div class="section-header">
-            <h2 id="calendar-title" class="section-title" contenteditable="true" spellcheck="false">Mi Calendario</h2>
-            <div style="display: flex; gap: 6px;">
-              <button id="btn-upload-calendar" class="btn-subtle" type="button">Subir foto</button>
-              <button id="btn-remove-calendar" class="btn-subtle" type="button" style="display: none;">Quitar</button>
+            <h2 class="section-title">Mi Calendario</h2>
+            <div class="section-actions">
+              <label class="btn-ghost" for="calendarPhotoInput">📷 Subir foto</label>
+              <button class="btn-ghost" id="removeCalPhotoBtn" type="button" style="display:none;">Quitar</button>
+              <input type="file" id="calendarPhotoInput" accept="image/*" />
             </div>
           </div>
 
-          <div id="calendar-photo-box" class="calendar-photo-box" role="button" tabindex="0" aria-label="Subir o cambiar foto del calendario">
-            <div id="calendar-placeholder" class="calendar-placeholder" style="display: block;">
-              <span class="calendar-placeholder-icon">📅</span>
-              <p>Hacé clic para subir la foto de tu calendario</p>
-              <span>PNG, JPG o WEBP • Se guarda automáticamente</span>
+          <div class="calendar-photo-box" id="calendarPhotoBox">
+            <img id="calendarPhotoImg" class="calendar-photo-img" alt="Foto de calendario" />
+            <div class="calendar-empty" id="calendarEmpty">
+              <p>Acá podés subir la imagen de tu calendario u horario en su resolución original.</p>
+              <label class="btn-primary" for="calendarPhotoInput" style="cursor:pointer;">Elegir imagen</label>
             </div>
-            <img id="calendar-photo-img" class="calendar-photo-img" alt="Foto del calendario" style="display: none;" src="">
           </div>
-          <input id="input-calendar-file" type="file" accept="image/*" hidden="">
+          <p class="calendar-hint" id="calendarHint" style="display:none;">Hacé clic sobre la imagen para verla en tamaño completo.</p>
         </section>
       </div>
 
-      <!-- COLUMNA DERECHA (~38%) -->
-      <aside class="col-right">
-        <!-- WIDGET DE CUENTA REGRESIVA PARA EXÁMENES -->
-        <section class="notion-card countdown-card" aria-label="Cuenta regresiva de exámenes">
-          <div class="section-header" style="margin-bottom: 12px;">
-            <h2 class="section-title">Próximo examen</h2>
-            <button id="btn-manage-exams" class="btn-subtle" type="button">+ Examen / Editar</button>
+      <!-- COLUMNA DERECHA: Marcador de Exámenes -->
+      <aside class="column-stack">
+        <section class="card">
+          <div class="section-header">
+            <h2 class="section-title">Próximo Examen</h2>
+            <div class="section-actions">
+              <button class="btn-ghost" id="addExamBtn" type="button">+ Examen</button>
+            </div>
           </div>
 
-          <div class="countdown-label-top">FALTAN</div>
-
-          <!-- MARCADOR ESTILO FLIP-CLOCK -->
-          <div id="scoreboard" class="scoreboard" aria-live="polite"><div class="flip-digit">1</div><div class="flip-digit">4</div></div>
-
-          <div id="countdown-label-bottom" class="countdown-label-bottom">DÍAS PARA EL EXAMEN</div>
-
-          <div class="exam-highlight-box">
-            <div id="exam-name" class="exam-name">Parcial de Matemáticas</div>
-            <div id="exam-date-formatted" class="exam-date-formatted">martes, 12 de enero de 2027</div>
+          <div class="scoreboard-card">
+            <div class="scoreboard-kicker" id="scoreboardKicker">Faltan</div>
+            <div class="flip-row" id="flipRow">
+              <div class="flip-digit">0</div>
+              <div class="flip-digit">0</div>
+            </div>
+            <div class="scoreboard-unit" id="scoreboardUnit">días para</div>
+            <div class="scoreboard-exam-name" id="scoreboardExamName">Sin exámenes cargados</div>
+            <div class="scoreboard-exam-date" id="scoreboardExamDate">Agregá una fecha para iniciar el marcador</div>
           </div>
 
-          <!-- MINI LISTA DE PRÓXIMOS EXÁMENES -->
-          <div id="exams-list" class="exams-list"><div class="exam-item active">
-          <div class="exam-item-info">
-            <span class="exam-item-title">Parcial de Matemáticas</span>
-            <span class="exam-item-date">martes, 12 de enero de 2027</span>
+          <div class="exam-list" id="examList"></div>
+
+          <div class="calendar-sync-note">
+            Conectado a <strong>notion_examenes</strong> · listo para enlazarse con tu calendario interactivo.
           </div>
-          <span class="exam-item-badge">14 d</span>
-        </div><div class="exam-item">
-          <div class="exam-item-info">
-            <span class="exam-item-title">Final de Historia</span>
-            <span class="exam-item-date">martes, 26 de enero de 2027</span>
-          </div>
-          <span class="exam-item-badge">28 d</span>
-        </div></div>
         </section>
       </aside>
     </div>
   </main>
 
-  <!-- MODAL: EDITAR / CREAR PASTILLA -->
-  <div id="modal-pill" class="modal-backdrop" role="dialog" aria-modal="true">
+  <!-- Modal: Nueva / Editar Pastilla -->
+  <div class="modal-backdrop" id="pillModalBackdrop">
     <div class="modal">
-      <div class="modal-header">
-        <h3 id="modal-pill-title" class="modal-title">Nueva pastilla</h3>
-        <button class="modal-close" type="button" data-close="modal-pill">×</button>
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="pill-name-input">Nombre</label>
-        <input id="pill-name-input" class="form-input" type="text" placeholder="Ej: Matemáticas, Proyectos..." maxlength="28">
-      </div>
-      <div class="form-group">
-        <label class="form-label">Color</label>
-        <div id="pill-color-palette" class="color-palette"></div>
-      </div>
-      <div class="modal-footer">
-        <button id="btn-delete-pill" class="btn-danger" type="button" style="display: none;">Eliminar</button>
-        <div style="margin-left: auto; display: flex; gap: 8px;">
-          <button class="btn-subtle" type="button" data-close="modal-pill">Cancelar</button>
-          <button id="btn-save-pill" class="btn-primary" type="button">Guardar</button>
+      <h3 id="pillModalTitle">Nueva pastilla</h3>
+      <form id="pillForm">
+        <input type="hidden" id="pillEditId" />
+        <div class="form-group">
+          <label for="pillEmoji">Ícono o emoji (opcional)</label>
+          <input type="text" id="pillEmoji" placeholder="Ej: 📖, 🧠, ✨" maxlength="4" />
         </div>
-      </div>
+        <div class="form-group">
+          <label for="pillLabel">Nombre</label>
+          <input type="text" id="pillLabel" placeholder="Ej: Anatomía, Tareas, Apuntes..." required />
+        </div>
+        <div class="form-group">
+          <label>Color</label>
+          <div class="color-swatches" id="pillSwatches"></div>
+        </div>
+        <div class="modal-actions">
+          <button class="btn-ghost" type="button" id="cancelPillModal">Cancelar</button>
+          <button class="btn-primary" type="submit">Guardar</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- MODAL: GESTIONAR EXÁMENES -->
-  <div id="modal-exams" class="modal-backdrop" role="dialog" aria-modal="true">
+  <!-- Modal: Nuevo Examen -->
+  <div class="modal-backdrop" id="examModalBackdrop">
     <div class="modal">
-      <div class="modal-header">
-        <h3 class="modal-title">Gestionar exámenes</h3>
-        <button class="modal-close" type="button" data-close="modal-exams">×</button>
-      </div>
-
-      <div class="form-group">
-        <label class="form-label" for="exam-name-input">Nombre de la materia o examen</label>
-        <input id="exam-name-input" class="form-input" type="text" placeholder="Ej: Parcial de Cálculo II" maxlength="40">
-      </div>
-      <div class="form-group">
-        <label class="form-label" for="exam-date-input">Fecha del examen</label>
-        <input id="exam-date-input" class="form-input" type="date">
-      </div>
-      <button id="btn-add-exam" class="btn-primary" type="button" style="width: 100%; margin-bottom: 18px;">+ Agregar examen</button>
-
-      <div class="form-label">Exámenes guardados</div>
-      <div id="modal-exams-list" style="max-height: 180px; overflow-y: auto;"><div class="manage-exam-row">
-          <div>
-            <strong>Parcial de Matemáticas</strong><br>
-            <span style="font-size: 0.76rem; color: var(--text-muted);">2027-01-12</span>
-          </div>
-          <button type="button" class="btn-danger" style="padding: 5px 10px; font-size: 0.78rem;">Eliminar</button>
-        </div><div class="manage-exam-row">
-          <div>
-            <strong>Final de Historia</strong><br>
-            <span style="font-size: 0.76rem; color: var(--text-muted);">2027-01-26</span>
-          </div>
-          <button type="button" class="btn-danger" style="padding: 5px 10px; font-size: 0.78rem;">Eliminar</button>
-        </div></div>
-
-      <div class="modal-footer">
-        <button class="btn-subtle" type="button" data-close="modal-exams" style="margin-left: auto;">Cerrar</button>
-      </div>
+      <h3>Agregar examen</h3>
+      <form id="examForm">
+        <div class="form-group">
+          <label for="examTitle">Nombre del examen o materia</label>
+          <input type="text" id="examTitle" placeholder="Ej: Parcial de Fisiología" required />
+        </div>
+        <div class="form-group">
+          <label for="examDate">Fecha del examen</label>
+          <input type="date" id="examDate" required />
+        </div>
+        <div class="modal-actions">
+          <button class="btn-ghost" type="button" id="cancelExamModal">Cancelar</button>
+          <button class="btn-primary" type="submit">Guardar</button>
+        </div>
+      </form>
     </div>
   </div>
 
-  <!-- MODAL: SELECTOR DE EMOJI -->
-  <div id="modal-emoji" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal">
-      <div class="modal-header">
-        <h3 class="modal-title">Elegir ícono</h3>
-        <button class="modal-close" type="button" data-close="modal-emoji">×</button>
-      </div>
-      <div id="emoji-grid" class="emoji-grid"><button type="button" class="emoji-option">📚</button><button type="button" class="emoji-option">🎓</button><button type="button" class="emoji-option">✨</button><button type="button" class="emoji-option">🧠</button><button type="button" class="emoji-option">📝</button><button type="button" class="emoji-option">💻</button><button type="button" class="emoji-option">📅</button><button type="button" class="emoji-option">🚀</button><button type="button" class="emoji-option">🌿</button><button type="button" class="emoji-option">☕</button><button type="button" class="emoji-option">🎯</button><button type="button" class="emoji-option">🗂️</button></div>
-    </div>
+  <!-- Lightbox para foto del calendario -->
+  <div class="modal-backdrop" id="lightboxBackdrop">
+    <img id="lightboxImg" class="lightbox-img" alt="Vista ampliada del calendario" />
   </div>
-
-  <!-- TOAST DE NOTIFICACIÓN -->
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
 
   <script>
-    /* =========================================================================
-       CONFIGURACIÓN Y CLAVES DE LOCALSTORAGE
-       ========================================================================= */
-    const STORAGE_KEYS = {
-      THEME: 'notion_theme',
-      BANNER: 'notion_banner',
-      ICON: 'notion_icon',
-      TITLE: 'notion_title',
-      PILLS: 'notion_pills',
-      CAL_TITLE: 'notion_cal_title',
-      CAL_PHOTO: 'notion_cal_photo',
-      // =======================================================================
-      // PUNTO DE CONEXIÓN PARA EL FUTURO MÓDULO DE CALENDARIO:
-      // Todos los exámenes se almacenan en 'notion_examenes' como un array JSON
-      // con el formato: [{ id: string, nombre: string, fecha: "YYYY-MM-DD" }]
-      // El futuro calendario solo deberá leer/escribir esta misma clave.
-      // =======================================================================
-      EXAMS: 'notion_examenes'
-    };
+    /* =====================================================================
+       1. ALMACENAMIENTO DE FOTOS SIN COMPRESIÓN (IndexedDB)
+       Guarda el archivo Blob/File original para conservar 100% de nitidez.
+    ===================================================================== */
+    const DB_NAME = 'notion_fotos_hd_db';
+    const STORE_NAME = 'fotos';
+    const activeObjectUrls = {};
 
-    const PILL_COLORS = [
-      { id: 'blue',   bg: '#e3f2fd', text: '#1565c0' },
-      { id: 'purple', bg: '#f3e5f5', text: '#7b1fa2' },
-      { id: 'green',  bg: '#e8f5e9', text: '#2e7d32' },
-      { id: 'amber',  bg: '#fff8e1', text: '#ef6c00' },
-      { id: 'rose',   bg: '#fce4ec', text: '#c2185b' },
-      { id: 'teal',   bg: '#e0f2f1', text: '#00695c' },
-      { id: 'indigo', bg: '#e8eaf6', text: '#283593' },
-      { id: 'slate',  bg: '#eceff1', text: '#37474f' }
-    ];
-
-    const DEFAULT_PILLS = [
-      { id: 'p1', label: 'Materias',   color: 'blue' },
-      { id: 'p2', label: 'Apuntes',    color: 'purple' },
-      { id: 'p3', label: 'Tareas',     color: 'green' },
-      { id: 'p4', label: 'Horarios',   color: 'amber' },
-      { id: 'p5', label: 'Proyectos',  color: 'rose' },
-      { id: 'p6', label: 'Calendario', color: 'teal' }
-    ];
-
-    const EMOJIS = ['📚', '🎓', '✨', '🧠', '📝', '💻', '📅', '🚀', '🌿', '☕', '🎯', '🗂️'];
-
-    /* =========================================================================
-       UTILIDADES GENERALES
-       ========================================================================= */
-    function showToast(msg) {
-      const toast = document.getElementById('toast');
-      toast.textContent = msg;
-      toast.classList.add('show');
-      clearTimeout(window._toastTimer);
-      window._toastTimer = setTimeout(() => toast.classList.remove('show'), 2400);
-    }
-
-    function openModal(id) {
-      document.getElementById(id).classList.add('open');
-    }
-
-    function closeModal(id) {
-      document.getElementById(id).classList.remove('open');
-    }
-
-    // Compresión ligera con canvas para guardar fotos en localStorage sin exceder cuota
-    function compressImage(file, maxWidth = 1400, quality = 0.82) {
+    function openImageDB() {
       return new Promise((resolve, reject) => {
-        const reader = new FileReader();
-        reader.onerror = () => reject(new Error('No se pudo leer la imagen'));
-        reader.onload = (e) => {
-          const img = new Image();
-          img.onerror = () => reject(new Error('Archivo de imagen inválido'));
-          img.onload = () => {
-            let width = img.width;
-            let height = img.height;
-            if (width > maxWidth) {
-              height = Math.round((height * maxWidth) / width);
-              width = maxWidth;
-            }
-            const canvas = document.createElement('canvas');
-            canvas.width = width;
-            canvas.height = height;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, width, height);
-            resolve(canvas.toDataURL('image/jpeg', quality));
-          };
-          img.src = e.target.result;
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = () => {
+          const db = req.result;
+          if (!db.objectStoreNames.contains(STORE_NAME)) {
+            db.createObjectStore(STORE_NAME);
+          }
         };
-        reader.readAsDataURL(file);
+        req.onsuccess = () => resolve(req.result);
+        req.onerror = () => reject(req.error);
       });
     }
 
-    function safeSetLocalStorage(key, value) {
+    async function saveImageHD(key, file) {
       try {
-        localStorage.setItem(key, value);
-        return true;
+        const db = await openImageDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).put(file, key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
       } catch (err) {
-        showToast('La imagen es muy pesada para guardarse localmente');
-        return false;
+        console.warn('IndexedDB no disponible, usando vista temporal:', err);
       }
     }
 
-    /* =========================================================================
-       1. TEMA CLARO / OSCURO
-       ========================================================================= */
-    function initTheme() {
-      const saved = localStorage.getItem(STORAGE_KEYS.THEME) || 'light';
-      applyTheme(saved);
-
-      document.getElementById('theme-toggle').addEventListener('click', () => {
-        const current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-        const next = current === 'dark' ? 'light' : 'dark';
-        applyTheme(next);
-        localStorage.setItem(STORAGE_KEYS.THEME, next);
-      });
-    }
-
-    function applyTheme(theme) {
-      document.documentElement.setAttribute('data-theme', theme);
-      document.getElementById('theme-icon').textContent = theme === 'dark' ? '☀️' : '🌙';
-      document.getElementById('theme-text').textContent = theme === 'dark' ? 'Modo claro' : 'Modo oscuro';
-    }
-
-    /* =========================================================================
-       2. BANNER EDITABLE
-       ========================================================================= */
-    function initBanner() {
-      const banner = document.getElementById('banner');
-      const fileInput = document.getElementById('input-banner-file');
-      const savedBanner = localStorage.getItem(STORAGE_KEYS.BANNER);
-
-      if (savedBanner) {
-        banner.style.backgroundImage = `url(${savedBanner})`;
-        banner.classList.remove('default-bg');
-      }
-
-      document.getElementById('btn-change-banner').addEventListener('click', () => fileInput.click());
-
-      document.getElementById('btn-reset-banner').addEventListener('click', () => {
-        localStorage.removeItem(STORAGE_KEYS.BANNER);
-        banner.style.backgroundImage = '';
-        banner.classList.add('default-bg');
-        showToast('Portada restablecida');
-      });
-
-      fileInput.addEventListener('change', async (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        try {
-          const dataUrl = await compressImage(file, 1600, 0.8);
-          if (safeSetLocalStorage(STORAGE_KEYS.BANNER, dataUrl)) {
-            banner.style.backgroundImage = `url(${dataUrl})`;
-            banner.classList.remove('default-bg');
-            showToast('Portada actualizada');
-          }
-        } catch {
-          showToast('Error al cargar la imagen');
-        }
-        fileInput.value = '';
-      });
-    }
-
-    /* =========================================================================
-       3. CABECERA (EMOJI Y TÍTULO EDITABLE)
-       ========================================================================= */
-    function initHeader() {
-      const iconBtn = document.getElementById('page-icon-btn');
-      const topbarIcon = document.getElementById('topbar-icon');
-      const titleEl = document.getElementById('page-title');
-      const topbarTitle = document.getElementById('topbar-title');
-      const subtitleEl = document.getElementById('page-subtitle');
-
-      const savedIcon = localStorage.getItem(STORAGE_KEYS.ICON) || '📚';
-      const savedTitle = localStorage.getItem(STORAGE_KEYS.TITLE) || 'Mi Espacio de Estudio';
-
-      iconBtn.textContent = savedIcon;
-      topbarIcon.textContent = savedIcon;
-      titleEl.textContent = savedTitle;
-      topbarTitle.textContent = savedTitle;
-      document.title = savedTitle;
-
-      if (subtitleEl) {
-        const todayStr = new Date().toLocaleDateString('es-ES', {
-          weekday: 'long',
-          day: 'numeric',
-          month: 'long',
-          year: 'numeric'
-        });
-        subtitleEl.textContent = todayStr;
-      }
-
-      titleEl.addEventListener('input', () => {
-        const val = titleEl.textContent.trim() || 'Mi Espacio de Estudio';
-        topbarTitle.textContent = val;
-        document.title = val;
-        localStorage.setItem(STORAGE_KEYS.TITLE, val);
-      });
-
-      // Selector de emojis
-      const emojiGrid = document.getElementById('emoji-grid');
-      emojiGrid.innerHTML = '';
-      EMOJIS.forEach((emoji) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'emoji-option';
-        btn.textContent = emoji;
-        btn.addEventListener('click', () => {
-          iconBtn.textContent = emoji;
-          topbarIcon.textContent = emoji;
-          localStorage.setItem(STORAGE_KEYS.ICON, emoji);
-          closeModal('modal-emoji');
-        });
-        emojiGrid.appendChild(btn);
-      });
-
-      iconBtn.addEventListener('click', () => openModal('modal-emoji'));
-    }
-
-    /* =========================================================================
-       4. PASTILLAS DE ACCESO RÁPIDO
-       ========================================================================= */
-    let pills = [];
-    let editingPillId = null;
-    let selectedPillColor = 'blue';
-
-    function loadPills() {
+    async function loadImageHD(key) {
       try {
-        const raw = localStorage.getItem(STORAGE_KEYS.PILLS);
-        pills = raw ? JSON.parse(raw) : [...DEFAULT_PILLS];
-      } catch {
-        pills = [...DEFAULT_PILLS];
-      }
-      renderPills();
-    }
-
-    function savePills() {
-      localStorage.setItem(STORAGE_KEYS.PILLS, JSON.stringify(pills));
-      renderPills();
-    }
-
-    function renderPills() {
-      const container = document.getElementById('pills-container');
-      container.innerHTML = '';
-
-      pills.forEach((pill) => {
-        const palette = PILL_COLORS.find((c) => c.id === pill.color) || PILL_COLORS[0];
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'pill';
-        btn.style.backgroundColor = palette.bg;
-        btn.style.color = palette.text;
-        btn.innerHTML = `<span class="pill-dot"></span><span>${escapeHtml(pill.label)}</span>`;
-        btn.addEventListener('click', () => openPillModal(pill));
-        container.appendChild(btn);
-      });
-
-      const addBtn = document.createElement('button');
-      addBtn.type = 'button';
-      addBtn.className = 'pill pill-add';
-      addBtn.textContent = '+ Nueva pastilla';
-      addBtn.addEventListener('click', () => openPillModal(null));
-      container.appendChild(addBtn);
-    }
-
-    function renderColorPalette() {
-      const container = document.getElementById('pill-color-palette');
-      container.innerHTML = '';
-      PILL_COLORS.forEach((c) => {
-        const swatch = document.createElement('button');
-        swatch.type = 'button';
-        swatch.className = 'color-swatch' + (c.id === selectedPillColor ? ' selected' : '');
-        swatch.style.backgroundColor = c.text;
-        swatch.title = c.id;
-        swatch.addEventListener('click', () => {
-          selectedPillColor = c.id;
-          renderColorPalette();
+        const db = await openImageDB();
+        return await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readonly');
+          const req = tx.objectStore(STORE_NAME).get(key);
+          req.onsuccess = () => resolve(req.result || null);
+          req.onerror = () => reject(req.error);
         });
-        container.appendChild(swatch);
-      });
-    }
-
-    function openPillModal(pill) {
-      const title = document.getElementById('modal-pill-title');
-      const input = document.getElementById('pill-name-input');
-      const deleteBtn = document.getElementById('btn-delete-pill');
-
-      if (pill) {
-        editingPillId = pill.id;
-        title.textContent = 'Editar pastilla';
-        input.value = pill.label;
-        selectedPillColor = pill.color;
-        deleteBtn.style.display = 'inline-block';
-      } else {
-        editingPillId = null;
-        title.textContent = 'Nueva pastilla';
-        input.value = '';
-        selectedPillColor = PILL_COLORS[pills.length % PILL_COLORS.length].id;
-        deleteBtn.style.display = 'none';
+      } catch {
+        return null;
       }
-
-      renderColorPalette();
-      openModal('modal-pill');
-      setTimeout(() => input.focus(), 60);
     }
 
-    function initPills() {
-      loadPills();
-
-      document.getElementById('btn-save-pill').addEventListener('click', () => {
-        const label = document.getElementById('pill-name-input').value.trim();
-        if (!label) {
-          showToast('Escribí un nombre para la pastilla');
-          return;
-        }
-        if (editingPillId) {
-          pills = pills.map((p) => (p.id === editingPillId ? { ...p, label, color: selectedPillColor } : p));
-          showToast('Pastilla actualizada');
-        } else {
-          pills.push({ id: 'p_' + Date.now(), label, color: selectedPillColor });
-          showToast('Pastilla agregada');
-        }
-        savePills();
-        closeModal('modal-pill');
-      });
-
-      document.getElementById('btn-delete-pill').addEventListener('click', () => {
-        if (!editingPillId) return;
-        pills = pills.filter((p) => p.id !== editingPillId);
-        savePills();
-        closeModal('modal-pill');
-        showToast('Pastilla eliminada');
-      });
+    async function deleteImageHD(key) {
+      try {
+        const db = await openImageDB();
+        await new Promise((resolve, reject) => {
+          const tx = db.transaction(STORE_NAME, 'readwrite');
+          tx.objectStore(STORE_NAME).delete(key);
+          tx.oncomplete = () => resolve();
+          tx.onerror = () => reject(tx.error);
+        });
+      } catch {}
     }
 
-    /* =========================================================================
-       5. BLOQUE FOTO DEL CALENDARIO
-       ========================================================================= */
-    function initCalendarPhoto() {
-      const titleEl = document.getElementById('calendar-title');
-      const box = document.getElementById('calendar-photo-box');
-      const placeholder = document.getElementById('calendar-placeholder');
-      const img = document.getElementById('calendar-photo-img');
-      const fileInput = document.getElementById('input-calendar-file');
-      const btnUpload = document.getElementById('btn-upload-calendar');
-      const btnRemove = document.getElementById('btn-remove-calendar');
-
-      const savedTitle = localStorage.getItem(STORAGE_KEYS.CAL_TITLE) || 'Mi Calendario';
-      titleEl.textContent = savedTitle;
-      titleEl.addEventListener('input', () => {
-        localStorage.setItem(STORAGE_KEYS.CAL_TITLE, titleEl.textContent.trim() || 'Mi Calendario');
-      });
-
-      function renderCalendarPhoto(dataUrl) {
-        if (dataUrl) {
-          img.src = dataUrl;
-          img.style.display = 'block';
-          placeholder.style.display = 'none';
-          box.classList.add('has-photo');
-          btnUpload.textContent = 'Cambiar foto';
-          btnRemove.style.display = 'inline-block';
-        } else {
-          img.src = '';
-          img.style.display = 'none';
-          placeholder.style.display = 'block';
-          box.classList.remove('has-photo');
-          btnUpload.textContent = 'Subir foto';
-          btnRemove.style.display = 'none';
-        }
+    function setImgFromBlob(key, imgEl, blob) {
+      if (activeObjectUrls[key]) {
+        URL.revokeObjectURL(activeObjectUrls[key]);
       }
-
-      renderCalendarPhoto(localStorage.getItem(STORAGE_KEYS.CAL_PHOTO));
-
-      box.addEventListener('click', () => fileInput.click());
-      btnUpload.addEventListener('click', () => fileInput.click());
-
-      btnRemove.addEventListener('click', () => {
-        localStorage.removeItem(STORAGE_KEYS.CAL_PHOTO);
-        renderCalendarPhoto(null);
-        showToast('Foto del calendario eliminada');
-      });
-
-      fileInput.addEventListener('change', async (e) => {
-        const file = e.target.files[0];
-        if (!file) return;
-        try {
-          const dataUrl = await compressImage(file, 1400, 0.85);
-          if (safeSetLocalStorage(STORAGE_KEYS.CAL_PHOTO, dataUrl)) {
-            renderCalendarPhoto(dataUrl);
-            showToast('Foto del calendario guardada');
-          }
-        } catch {
-          showToast('Error al cargar la imagen');
-        }
-        fileInput.value = '';
-      });
+      const url = URL.createObjectURL(blob);
+      activeObjectUrls[key] = url;
+      imgEl.src = url;
+      imgEl.classList.add('visible');
     }
 
-    /* =========================================================================
-       6. CUENTA REGRESIVA DE EXÁMENES (MARCADOR FLIP-CLOCK)
-       ========================================================================= */
-    let exams = [];
-    let selectedExamId = null;
+    function clearImg(key, imgEl) {
+      if (activeObjectUrls[key]) {
+        URL.revokeObjectURL(activeObjectUrls[key]);
+        delete activeObjectUrls[key];
+      }
+      imgEl.removeAttribute('src');
+      imgEl.classList.remove('visible');
+    }
 
-    // Genera una fecha de ejemplo a X días desde hoy en formato YYYY-MM-DD
-    function getFutureDateString(daysFromNow) {
+    /* =====================================================================
+       2. UTILIDADES GENERALES
+    ===================================================================== */
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, (ch) => ({
+        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+      }[ch]));
+    }
+
+    function formatDateLong(dateObj) {
+      return new Intl.DateTimeFormat('es-ES', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      }).format(dateObj);
+    }
+
+    function parseLocalDate(isoStr) {
+      const [y, m, d] = isoStr.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    function daysUntil(isoStr) {
+      const now = new Date();
+      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const target = parseLocalDate(isoStr);
+      return Math.round((target - today) / 86400000);
+    }
+
+    function defaultFutureDate(daysAhead) {
       const d = new Date();
-      d.setDate(d.getDate() + daysFromNow);
+      d.setDate(d.getDate() + daysAhead);
       const y = d.getFullYear();
       const m = String(d.getMonth() + 1).padStart(2, '0');
       const day = String(d.getDate()).padStart(2, '0');
       return `${y}-${m}-${day}`;
     }
 
-    function calculateDaysLeft(dateStr) {
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const target = new Date(y, m - 1, d);
-      const now = new Date();
-      const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
-      const diffMs = target - today;
-      return Math.ceil(diffMs / (1000 * 60 * 60 * 24));
+    /* =====================================================================
+       3. TEMA, TÍTULO, ÍCONO Y FECHA ACTUAL
+    ===================================================================== */
+    const themeToggle = document.getElementById('themeToggle');
+    const pageTitle = document.getElementById('pageTitle');
+    const topbarTitle = document.getElementById('topbarTitle');
+    const pageIconBtn = document.getElementById('pageIconBtn');
+    const topbarIcon = document.getElementById('topbarIcon');
+    const todayDateEl = document.getElementById('todayDate');
+
+    const ICON_OPTIONS = ['📚', '🌿', '✨', '🎓', '🗓️', '☕', '📝', '🧠', '🌙', '🏛️'];
+
+    function applyTheme(theme) {
+      document.documentElement.setAttribute('data-theme', theme);
+      localStorage.setItem('notion_theme', theme);
+      themeToggle.textContent = theme === 'dark' ? '☀️ Modo claro' : '🌙 Modo oscuro';
     }
 
-    function formatSpanishDate(dateStr) {
-      const [y, m, d] = dateStr.split('-').map(Number);
-      const dateObj = new Date(y, m - 1, d);
-      return dateObj.toLocaleDateString('es-ES', {
-        weekday: 'long',
-        day: 'numeric',
-        month: 'long',
-        year: 'numeric'
+    applyTheme(localStorage.getItem('notion_theme') || 'light');
+    themeToggle.addEventListener('click', () => {
+      const next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+      applyTheme(next);
+    });
+
+    const savedTitle = localStorage.getItem('notion_title');
+    if (savedTitle) {
+      pageTitle.textContent = savedTitle;
+      topbarTitle.textContent = savedTitle;
+    }
+
+    pageTitle.addEventListener('input', () => {
+      const txt = pageTitle.textContent.trim() || 'Mi Espacio';
+      localStorage.setItem('notion_title', txt);
+      topbarTitle.textContent = txt;
+    });
+
+    const savedIcon = localStorage.getItem('notion_icon') || '📚';
+    pageIconBtn.textContent = savedIcon;
+    topbarIcon.textContent = savedIcon;
+
+    pageIconBtn.addEventListener('click', () => {
+      const current = pageIconBtn.textContent;
+      const idx = ICON_OPTIONS.indexOf(current);
+      const next = ICON_OPTIONS[(idx + 1) % ICON_OPTIONS.length];
+      pageIconBtn.textContent = next;
+      topbarIcon.textContent = next;
+      localStorage.setItem('notion_icon', next);
+    });
+
+    const formattedToday = formatDateLong(new Date());
+    todayDateEl.textContent = formattedToday.charAt(0).toUpperCase() + formattedToday.slice(1);
+
+    /* =====================================================================
+       4. BANNER Y FOTO DEL CALENDARIO EN ALTA CALIDAD
+    ===================================================================== */
+    const bannerInput = document.getElementById('bannerInput');
+    const bannerImg = document.getElementById('bannerImg');
+    const removeBannerBtn = document.getElementById('removeBannerBtn');
+    const repositionBtn = document.getElementById('repositionBtn');
+    const repositionBar = document.getElementById('repositionBar');
+    const bannerPosSlider = document.getElementById('bannerPosSlider');
+    const repositionDoneBtn = document.getElementById('repositionDoneBtn');
+
+    function applyBannerPosition(val) {
+      bannerImg.style.objectPosition = `center ${val}%`;
+      bannerPosSlider.value = val;
+      localStorage.setItem('notion_banner_pos', val);
+    }
+
+    applyBannerPosition(localStorage.getItem('notion_banner_pos') || '50');
+
+    function showBannerUI(hasImg) {
+      removeBannerBtn.style.display = hasImg ? 'inline-block' : 'none';
+      repositionBtn.style.display = hasImg ? 'inline-block' : 'none';
+      if (!hasImg) repositionBar.classList.remove('active');
+    }
+
+    bannerInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      setImgFromBlob('banner', bannerImg, file);
+      showBannerUI(true);
+      await saveImageHD('banner', file);
+      bannerInput.value = '';
+    });
+
+    removeBannerBtn.addEventListener('click', async () => {
+      clearImg('banner', bannerImg);
+      showBannerUI(false);
+      await deleteImageHD('banner');
+    });
+
+    repositionBtn.addEventListener('click', () => {
+      repositionBar.classList.toggle('active');
+    });
+
+    repositionDoneBtn.addEventListener('click', () => {
+      repositionBar.classList.remove('active');
+    });
+
+    bannerPosSlider.addEventListener('input', (e) => {
+      applyBannerPosition(e.target.value);
+    });
+
+    // Foto del calendario
+    const calendarPhotoInput = document.getElementById('calendarPhotoInput');
+    const calendarPhotoImg = document.getElementById('calendarPhotoImg');
+    const calendarPhotoBox = document.getElementById('calendarPhotoBox');
+    const calendarEmpty = document.getElementById('calendarEmpty');
+    const removeCalPhotoBtn = document.getElementById('removeCalPhotoBtn');
+    const calendarHint = document.getElementById('calendarHint');
+    const lightboxBackdrop = document.getElementById('lightboxBackdrop');
+    const lightboxImg = document.getElementById('lightboxImg');
+
+    function showCalendarPhotoUI(hasImg) {
+      calendarPhotoBox.classList.toggle('has-image', hasImg);
+      calendarEmpty.style.display = hasImg ? 'none' : 'block';
+      removeCalPhotoBtn.style.display = hasImg ? 'inline-flex' : 'none';
+      calendarHint.style.display = hasImg ? 'block' : 'none';
+    }
+
+    calendarPhotoInput.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      setImgFromBlob('calendar', calendarPhotoImg, file);
+      showCalendarPhotoUI(true);
+      await saveImageHD('calendar', file);
+      calendarPhotoInput.value = '';
+    });
+
+    removeCalPhotoBtn.addEventListener('click', async () => {
+      clearImg('calendar', calendarPhotoImg);
+      showCalendarPhotoUI(false);
+      await deleteImageHD('calendar');
+    });
+
+    calendarPhotoImg.addEventListener('click', () => {
+      if (!calendarPhotoImg.src) return;
+      lightboxImg.src = calendarPhotoImg.src;
+      lightboxBackdrop.classList.add('open');
+    });
+
+    lightboxBackdrop.addEventListener('click', () => {
+      lightboxBackdrop.classList.remove('open');
+    });
+
+    // Cargar imágenes guardadas al abrir la página
+    (async () => {
+      const savedBanner = await loadImageHD('banner');
+      if (savedBanner) {
+        setImgFromBlob('banner', bannerImg, savedBanner);
+        showBannerUI(true);
+      }
+      const savedCal = await loadImageHD('calendar');
+      if (savedCal) {
+        setImgFromBlob('calendar', calendarPhotoImg, savedCal);
+        showCalendarPhotoUI(true);
+      }
+    })();
+
+    /* =====================================================================
+       5. PASTILLAS DE COLORES EDITABLES
+    ===================================================================== */
+    const PILL_COLORS = [
+      { id: 'rose',   hex: '#f4b6c8' },
+      { id: 'lilac',  hex: '#cbb7f0' },
+      { id: 'sky',    hex: '#a8d8fb' },
+      { id: 'mint',   hex: '#a8e3c4' },
+      { id: 'butter', hex: '#fae08c' },
+      { id: 'peach',  hex: '#f8c39b' },
+      { id: 'sage',   hex: '#bfd6b5' },
+      { id: 'stone',  hex: '#d2d0ca' }
+    ];
+
+    const DEFAULT_PILLS = [
+      { id: 'p1', emoji: '📖', label: 'Materias', color: 'sky' },
+      { id: 'p2', emoji: '✅', label: 'Tareas', color: 'mint' },
+      { id: 'p3', emoji: '📝', label: 'Apuntes', color: 'butter' },
+      { id: 'p4', emoji: '🎯', label: 'Metas', color: 'rose' },
+      { id: 'p5', emoji: '📌', label: 'Recursos', color: 'lilac' }
+    ];
+
+    let pills = JSON.parse(localStorage.getItem('notion_pastillas') || 'null') || DEFAULT_PILLS;
+    let selectedPillColor = 'sky';
+
+    const pillsContainer = document.getElementById('pillsContainer');
+    const pillModalBackdrop = document.getElementById('pillModalBackdrop');
+    const pillModalTitle = document.getElementById('pillModalTitle');
+    const pillForm = document.getElementById('pillForm');
+    const pillEditId = document.getElementById('pillEditId');
+    const pillEmoji = document.getElementById('pillEmoji');
+    const pillLabel = document.getElementById('pillLabel');
+    const pillSwatches = document.getElementById('pillSwatches');
+
+    function savePills() {
+      localStorage.setItem('notion_pastillas', JSON.stringify(pills));
+    }
+
+    function renderSwatches() {
+      pillSwatches.innerHTML = PILL_COLORS.map((c) => `
+        <button type="button"
+          class="swatch ${c.id === selectedPillColor ? 'active' : ''}"
+          style="background:${c.hex};"
+          data-color="${c.id}"
+          aria-label="Color ${c.id}">
+        </button>
+      `).join('');
+
+      pillSwatches.querySelectorAll('.swatch').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          selectedPillColor = btn.dataset.color;
+          renderSwatches();
+        });
       });
     }
 
-    function loadExams() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEYS.EXAMS);
-        if (raw) {
-          exams = JSON.parse(raw);
-        } else {
-          // Datos iniciales de ejemplo para que el marcador luzca genial al abrirlo
-          exams = [
-            { id: 'ex1', nombre: 'Parcial de Matemáticas', fecha: getFutureDateString(14) },
-            { id: 'ex2', nombre: 'Final de Historia',      fecha: getFutureDateString(28) }
-          ];
-          localStorage.setItem(STORAGE_KEYS.EXAMS, JSON.stringify(exams));
-        }
-      } catch {
-        exams = [];
+    function openPillModal(pill = null) {
+      if (pill) {
+        pillModalTitle.textContent = 'Editar pastilla';
+        pillEditId.value = pill.id;
+        pillEmoji.value = pill.emoji || '';
+        pillLabel.value = pill.label;
+        selectedPillColor = pill.color || 'sky';
+      } else {
+        pillModalTitle.textContent = 'Nueva pastilla';
+        pillEditId.value = '';
+        pillEmoji.value = '';
+        pillLabel.value = '';
+        selectedPillColor = PILL_COLORS[pills.length % PILL_COLORS.length].id;
       }
-      sortExams();
-      renderCountdown();
+      renderSwatches();
+      pillModalBackdrop.classList.add('open');
+      setTimeout(() => pillLabel.focus(), 40);
     }
 
-    function sortExams() {
-      exams.sort((a, b) => a.fecha.localeCompare(b.fecha));
+    function renderPills() {
+      if (!pills.length) {
+        pillsContainer.innerHTML = `<span style="color:var(--text-muted);font-style:italic;">Todavía no hay pastillas. Hacé clic en "+ Nueva pastilla".</span>`;
+        return;
+      }
+
+      pillsContainer.innerHTML = pills.map((p) => `
+        <div class="pill pill-${escapeHtml(p.color)}" data-id="${escapeHtml(p.id)}" title="Clic para editar">
+          ${p.emoji ? `<span>${escapeHtml(p.emoji)}</span>` : ''}
+          <span>${escapeHtml(p.label)}</span>
+          <button type="button" class="pill-delete" data-del="${escapeHtml(p.id)}" title="Eliminar">&times;</button>
+        </div>
+      `).join('');
+
+      pillsContainer.querySelectorAll('.pill').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('.pill-delete')) return;
+          const found = pills.find((item) => item.id === el.dataset.id);
+          if (found) openPillModal(found);
+        });
+      });
+
+      pillsContainer.querySelectorAll('.pill-delete').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          pills = pills.filter((item) => item.id !== btn.dataset.del);
+          savePills();
+          renderPills();
+        });
+      });
     }
+
+    document.getElementById('addPillBtn').addEventListener('click', () => openPillModal());
+    document.getElementById('cancelPillModal').addEventListener('click', () => {
+      pillModalBackdrop.classList.remove('open');
+    });
+    pillModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === pillModalBackdrop) pillModalBackdrop.classList.remove('open');
+    });
+
+    pillForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const label = pillLabel.value.trim();
+      if (!label) return;
+      const emoji = pillEmoji.value.trim();
+      const editId = pillEditId.value;
+
+      if (editId) {
+        pills = pills.map((p) => p.id === editId ? { ...p, emoji, label, color: selectedPillColor } : p);
+      } else {
+        pills.push({ id: 'p_' + Date.now(), emoji, label, color: selectedPillColor });
+      }
+      savePills();
+      renderPills();
+      pillModalBackdrop.classList.remove('open');
+    });
+
+    renderPills();
+
+    /* =====================================================================
+       6. MARCADOR DE EXÁMENES (preparado para conectar con el calendario)
+       Clave compartida en localStorage: "notion_examenes"
+    ===================================================================== */
+    const DEFAULT_EXAMS = [
+      { id: 'ex_1', title: 'Próximo Parcial', date: defaultFutureDate(14) }
+    ];
+
+    let exams = JSON.parse(localStorage.getItem('notion_examenes') || 'null') || DEFAULT_EXAMS;
+    let selectedExamId = localStorage.getItem('notion_examen_destacado') || null;
+
+    const flipRow = document.getElementById('flipRow');
+    const scoreboardKicker = document.getElementById('scoreboardKicker');
+    const scoreboardUnit = document.getElementById('scoreboardUnit');
+    const scoreboardExamName = document.getElementById('scoreboardExamName');
+    const scoreboardExamDate = document.getElementById('scoreboardExamDate');
+    const examListEl = document.getElementById('examList');
+    const examModalBackdrop = document.getElementById('examModalBackdrop');
+    const examForm = document.getElementById('examForm');
+    const examTitleInput = document.getElementById('examTitle');
+    const examDateInput = document.getElementById('examDate');
 
     function saveExams() {
-      sortExams();
-      localStorage.setItem(STORAGE_KEYS.EXAMS, JSON.stringify(exams));
-      renderCountdown();
-      renderModalExamsList();
+      localStorage.setItem('notion_examenes', JSON.stringify(exams));
     }
 
-    function renderScoreboardDigits(days) {
-      const scoreboard = document.getElementById('scoreboard');
-      const safeDays = Math.max(0, days);
-      const digitsStr = String(safeDays).padStart(2, '0');
-      scoreboard.innerHTML = '';
-      for (const ch of digitsStr) {
-        const card = document.createElement('div');
-        card.className = 'flip-digit';
-        card.textContent = ch;
-        scoreboard.appendChild(card);
-      }
+    function renderFlipDigits(text) {
+      flipRow.innerHTML = String(text).split('').map((ch) => `
+        <div class="flip-digit">${escapeHtml(ch)}</div>
+      `).join('');
     }
 
-    function renderCountdown() {
-      const nameEl = document.getElementById('exam-name');
-      const dateEl = document.getElementById('exam-date-formatted');
-      const labelBottom = document.getElementById('countdown-label-bottom');
-      const listEl = document.getElementById('exams-list');
+    function renderScoreboardAndList() {
+      const sorted = [...exams].sort((a, b) => a.date.localeCompare(b.date));
 
-      if (!exams.length) {
-        renderScoreboardDigits(0);
-        nameEl.textContent = 'Sin exámenes cargados';
-        dateEl.textContent = 'Hacé clic en "+ Examen / Editar" para agregar uno';
-        labelBottom.textContent = 'DÍAS PARA EL EXAMEN';
-        listEl.innerHTML = '';
+      if (!sorted.length) {
+        scoreboardKicker.textContent = 'Marcador';
+        renderFlipDigits('--');
+        scoreboardUnit.textContent = 'días';
+        scoreboardExamName.textContent = 'Sin exámenes cargados';
+        scoreboardExamDate.textContent = 'Agregá un examen para comenzar';
+        examListEl.innerHTML = '';
         return;
       }
 
-      // Elegir el examen seleccionado o el próximo más cercano
-      let active = exams.find((e) => e.id === selectedExamId);
-      if (!active) {
-        active = exams.find((e) => calculateDaysLeft(e.fecha) >= 0) || exams[0];
-        selectedExamId = active.id;
+      // Elegir el seleccionado o, si no existe, el próximo examen más cercano
+      let featured = sorted.find((e) => e.id === selectedExamId);
+      if (!featured) {
+        featured = sorted.find((e) => daysUntil(e.date) >= 0) || sorted[sorted.length - 1];
+        selectedExamId = featured.id;
       }
 
-      const daysLeft = calculateDaysLeft(active.fecha);
-      renderScoreboardDigits(daysLeft);
-      nameEl.textContent = active.nombre;
-      dateEl.textContent = formatSpanishDate(active.fecha);
+      const diff = daysUntil(featured.date);
+      const formattedExamDate = formatDateLong(parseLocalDate(featured.date));
+      const prettyDate = formattedExamDate.charAt(0).toUpperCase() + formattedExamDate.slice(1);
 
-      if (daysLeft === 0) {
-        labelBottom.textContent = '¡ES HOY EL EXAMEN!';
-      } else if (daysLeft === 1) {
-        labelBottom.textContent = 'DÍA PARA EL EXAMEN';
-      } else if (daysLeft < 0) {
-        labelBottom.textContent = 'EXAMEN FINALIZADO';
+      if (diff > 1) {
+        scoreboardKicker.textContent = 'Faltan';
+        renderFlipDigits(String(diff).padStart(2, '0'));
+        scoreboardUnit.textContent = 'días para';
+      } else if (diff === 1) {
+        scoreboardKicker.textContent = 'Falta';
+        renderFlipDigits('01');
+        scoreboardUnit.textContent = 'día para';
+      } else if (diff === 0) {
+        scoreboardKicker.textContent = 'Hoy';
+        renderFlipDigits('00');
+        scoreboardUnit.textContent = '¡Es el día de!';
       } else {
-        labelBottom.textContent = 'DÍAS PARA EL EXAMEN';
+        scoreboardKicker.textContent = 'Hace';
+        renderFlipDigits(String(Math.abs(diff)).padStart(2, '0'));
+        scoreboardUnit.textContent = Math.abs(diff) === 1 ? 'día fue' : 'días fue';
       }
 
-      // Renderizar mini lista si hay exámenes
-      listEl.innerHTML = '';
-      exams.forEach((ex) => {
-        const d = calculateDaysLeft(ex.fecha);
-        const item = document.createElement('div');
-        item.className = 'exam-item' + (ex.id === active.id ? ' active' : '');
-        const badgeText = d < 0 ? 'Pasó' : d === 0 ? 'Hoy' : `${d} d`;
-        item.innerHTML = `
-          <div class="exam-item-info">
-            <span class="exam-item-title">${escapeHtml(ex.nombre)}</span>
-            <span class="exam-item-date">${formatSpanishDate(ex.fecha)}</span>
+      scoreboardExamName.textContent = featured.title;
+      scoreboardExamDate.textContent = prettyDate;
+
+      examListEl.innerHTML = sorted.map((ex) => {
+        const d = daysUntil(ex.date);
+        const badgeText = d > 0 ? `${d} d` : d === 0 ? 'Hoy' : `Hace ${Math.abs(d)} d`;
+        const isSel = ex.id === featured.id;
+        return `
+          <div class="exam-item ${isSel ? 'selected' : ''}" data-id="${escapeHtml(ex.id)}">
+            <div class="exam-item-info">
+              <div class="exam-item-title">${escapeHtml(ex.title)}</div>
+              <div class="exam-item-date">${escapeHtml(ex.date.split('-').reverse().join('/'))}</div>
+            </div>
+            <div class="exam-item-right">
+              <span class="exam-badge">${badgeText}</span>
+              <button type="button" class="icon-delete" data-del="${escapeHtml(ex.id)}" title="Eliminar examen">&times;</button>
+            </div>
           </div>
-          <span class="exam-item-badge">${badgeText}</span>
         `;
-        item.addEventListener('click', () => {
-          selectedExamId = ex.id;
-          renderCountdown();
+      }).join('');
+
+      examListEl.querySelectorAll('.exam-item').forEach((el) => {
+        el.addEventListener('click', (e) => {
+          if (e.target.closest('.icon-delete')) return;
+          selectedExamId = el.dataset.id;
+          localStorage.setItem('notion_examen_destacado', selectedExamId);
+          renderScoreboardAndList();
         });
-        listEl.appendChild(item);
       });
-    }
 
-    function renderModalExamsList() {
-      const container = document.getElementById('modal-exams-list');
-      container.innerHTML = '';
-      if (!exams.length) {
-        container.innerHTML = '<p style="font-size: 0.84rem; color: var(--text-muted);">No hay exámenes guardados.</p>';
-        return;
-      }
-      exams.forEach((ex) => {
-        const row = document.createElement('div');
-        row.className = 'manage-exam-row';
-        row.innerHTML = `
-          <div>
-            <strong>${escapeHtml(ex.nombre)}</strong><br />
-            <span style="font-size: 0.76rem; color: var(--text-muted);">${ex.fecha}</span>
-          </div>
-          <button type="button" class="btn-danger" style="padding: 5px 10px; font-size: 0.78rem;">Eliminar</button>
-        `;
-        row.querySelector('button').addEventListener('click', () => {
-          exams = exams.filter((e) => e.id !== ex.id);
-          if (selectedExamId === ex.id) selectedExamId = null;
+      examListEl.querySelectorAll('.icon-delete').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const delId = btn.dataset.del;
+          exams = exams.filter((ex) => ex.id !== delId);
+          if (selectedExamId === delId) {
+            selectedExamId = null;
+            localStorage.removeItem('notion_examen_destacado');
+          }
           saveExams();
-          showToast('Examen eliminado');
-        });
-        container.appendChild(row);
-      });
-    }
-
-    function initExams() {
-      loadExams();
-
-      document.getElementById('btn-manage-exams').addEventListener('click', () => {
-        renderModalExamsList();
-        openModal('modal-exams');
-      });
-
-      document.getElementById('btn-add-exam').addEventListener('click', () => {
-        const nameInput = document.getElementById('exam-name-input');
-        const dateInput = document.getElementById('exam-date-input');
-        const nombre = nameInput.value.trim();
-        const fecha = dateInput.value;
-
-        if (!nombre || !fecha) {
-          showToast('Completá el nombre y la fecha del examen');
-          return;
-        }
-
-        const newExam = { id: 'ex_' + Date.now(), nombre, fecha };
-        exams.push(newExam);
-        selectedExamId = newExam.id;
-        saveExams();
-        nameInput.value = '';
-        dateInput.value = '';
-        showToast('Examen agregado al marcador');
-      });
-    }
-
-    function escapeHtml(str) {
-      return str.replace(/[&<>"']/g, (m) => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    /* =========================================================================
-       CIERRE DE MODALES Y ARRANQUE
-       ========================================================================= */
-    function initModals() {
-      document.querySelectorAll('[data-close]').forEach((btn) => {
-        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close')));
-      });
-
-      document.querySelectorAll('.modal-backdrop').forEach((backdrop) => {
-        backdrop.addEventListener('click', (e) => {
-          if (e.target === backdrop) backdrop.classList.remove('open');
+          renderScoreboardAndList();
         });
       });
     }
 
-    document.addEventListener('DOMContentLoaded', () => {
-      initTheme();
-      initBanner();
-      initHeader();
-      initPills();
-      initCalendarPhoto();
-      initExams();
-      initModals();
+    document.getElementById('addExamBtn').addEventListener('click', () => {
+      examTitleInput.value = '';
+      examDateInput.value = defaultFutureDate(7);
+      examModalBackdrop.classList.add('open');
+      setTimeout(() => examTitleInput.focus(), 40);
     });
-  </script>
 
-</body></html>
+    document.getElementById('cancelExamModal').addEventListener('click', () => {
+      examModalBackdrop.classList.remove('open');
+    });
+
+    examModalBackdrop.addEventListener('click', (e) => {
+      if (e.target === examModalBackdrop) examModalBackdrop.classList.remove('open');
+    });
+
+    examForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = examTitleInput.value.trim();
+      const date = examDateInput.value;
+      if (!title || !date) return;
+      const newExam = { id: 'ex_' + Date.now(), title, date };
+      exams.push(newExam);
+      selectedExamId = newExam.id;
+      localStorage.setItem('notion_examen_destacado', selectedExamId);
+      saveExams();
+      renderScoreboardAndList();
+      examModalBackdrop.classList.remove('open');
+    });
+
+    // Cerrar modales con Escape
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        pillModalBackdrop.classList.remove('open');
+        examModalBackdrop.classList.remove('open');
+        lightboxBackdrop.classList.remove('open');
+      }
+    });
+
+    renderScoreboardAndList();
+  </script>
+</body>
+</html>
